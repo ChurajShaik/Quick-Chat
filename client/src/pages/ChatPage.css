@@ -1,0 +1,24 @@
+.chat-page {
+  display: flex;
+  height: 100dvh;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: all 0.3s ease;
+}
+
+.chat-main-full {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .chat-page {
+    position: relative;
+  }
+}

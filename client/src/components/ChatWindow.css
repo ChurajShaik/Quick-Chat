@@ -1,0 +1,329 @@
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+  min-height: 68px;
+}
+
+.chat-back-btn {
+  display: none;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chat-back-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.chat-header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.chat-header-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  position: relative;
+}
+
+.status-dot-sm {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-secondary);
+}
+
+.status-dot-sm.online {
+  background: var(--success);
+  box-shadow: 0 0 6px var(--success);
+}
+
+.status-dot-sm.offline {
+  background: var(--text-tertiary);
+}
+
+.chat-header-info h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.chat-header-status {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.typing-indicator {
+  color: var(--accent-primary);
+  font-style: italic;
+}
+
+.typing-dots span {
+  animation: typingBounce 1.4s infinite;
+  display: inline-block;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+
+.chat-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.header-action-btn {
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.header-action-btn:hover {
+  background: var(--bg-hover);
+  color: var(--accent-primary);
+}
+
+/* Messages area */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-primary) transparent;
+  background: 
+    radial-gradient(ellipse at 20% 50%, hsla(250, 70%, 55%, 0.03), transparent 60%),
+    radial-gradient(ellipse at 80% 80%, hsla(280, 60%, 55%, 0.03), transparent 60%),
+    var(--bg-primary);
+}
+
+.chat-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.chat-empty-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.chat-empty h4 {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chat-empty p {
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+}
+
+/* Input bar */
+.chat-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-primary);
+}
+
+.input-action-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.input-action-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.input-action-btn.active,
+.mic-btn.active {
+  color: var(--accent-primary);
+  background: hsla(250, 70%, 55%, 0.1);
+}
+
+.chat-text-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.chat-text-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px hsla(250, 70%, 55%, 0.1);
+}
+
+.chat-text-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.send-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--gradient-primary);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px hsla(250, 70%, 55%, 0.3);
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px hsla(250, 70%, 55%, 0.4);
+}
+
+.send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Options Dropdown */
+.chat-options-container {
+  position: relative;
+}
+
+.chat-options-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  padding: 8px 0;
+  min-width: 160px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-option-item {
+  background: transparent;
+  border: none;
+  padding: 10px 16px;
+  text-align: left;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.chat-option-item:hover {
+  background: var(--bg-primary);
+}
+
+.chat-option-item.danger {
+  color: var(--error);
+}
+
+@media (max-width: 768px) {
+  .chat-header {
+    padding: 10px 14px;
+    min-height: 60px;
+  }
+
+  .chat-back-btn {
+    display: flex;
+    padding: 12px;
+  }
+
+  .chat-header-actions .header-action-btn:not(:last-child) {
+    display: none;
+  }
+
+  .chat-input-bar {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .chat-text-input {
+    padding: 10px 14px;
+    font-size: 16px; /* Prevents iOS auto-zoom */
+  }
+
+  .input-action-btn {
+    padding: 12px;
+  }
+  
+  .send-btn {
+    padding: 12px 14px;
+  }
+}
